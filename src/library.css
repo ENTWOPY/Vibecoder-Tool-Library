@@ -12,3 +12,20 @@
 .table-scroll{position:relative}
 .signal-controls>div,.filter-grid>div{min-width:0}
 @media(max-width:560px){.save,.compare-button{min-height:28px}.row-buttons{align-items:center}}
+
+/* Prototype QA: usable touch controls and bounded comparison names. */
+.compare-tray p{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.compare-tray button{flex-shrink:0}
+@media(max-width:800px){
+ .repo-main{grid-template-columns:minmax(0,1fr) 118px}
+ .repo-identity{grid-column:1;grid-row:1}
+ .repo-description{grid-column:1/-1;grid-row:2}
+ .repo-actions{grid-column:2;grid-row:1}
+ .row-buttons{flex-direction:row;gap:6px}
+ .save,.compare-button{min-height:44px;min-width:44px;font-size:11px;padding:6px 8px}
+ .repo summary{min-height:44px}
+ .compare-tray button{min-height:44px}
+ input[type=search],select{font-size:16px;min-height:44px}
+ .toolbar select{font-size:16px;max-width:150px;min-height:44px}
+ .compare-slot select,.signal-controls input{font-size:16px}
+}
