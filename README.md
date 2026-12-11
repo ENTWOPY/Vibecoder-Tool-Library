@@ -2,7 +2,7 @@
 
 A searchable, offline repository library for automation, data pipelines, and software built with coding agents.
 
-119 repositories, with plain-English purposes, project priorities, overlap guidance, retained subpath bookmarks, dated research, and security notes.
+121 repositories, with plain-English purposes, project priorities, overlap guidance, retained subpath bookmarks, dated research, and security notes.
 
 ## Use it
 
@@ -22,9 +22,9 @@ Saved selections use local browser storage when available. Export them to move b
 
 - Original collection research: 7 December 2026.
 - 18 additions and limited security screening: 8 December 2026.
-- GitHub metadata for all 119 repositories: 10 December 2026.
+- GitHub metadata for all 121 repositories: 10 December 2026.
 
-118 entries have reviewed READMEs and repository metadata. One has metadata only. Security screening covers the 18 additions and two original entries; the other 99 are explicitly **Not screened**. Metadata updates do not imply a new security review.
+120 entries have reviewed READMEs and repository metadata. One has metadata only. Security screening covers the 18 additions and two original entries; the other 101 are explicitly **Not screened**. Metadata updates do not imply a new security review.
 
 Stars and forks measure public interest, not quality, safety, or verified production use. Last push is not a release date. Published advisories, compromised releases, permission exposure, and missing research are different kinds of evidence. There is no combined trust score or GitHub endorsement.
 
@@ -54,8 +54,10 @@ No npm dependencies or frontend framework are needed. Keep `index.html` in the s
 
 ## Validation
 
-The current version passed 80 browser checks covering comparison selection limits, duplicate prevention, related-tool suggestions, sorting, filtering, saved items, exports, keyboard navigation, mobile widths, and offline use. See [verification notes](docs/verification.md).
+The current version passed 94 browser checks covering comparison selection limits, duplicate prevention, related-tool suggestions, sorting, filtering, saved items, exports, keyboard navigation, mobile widths, and offline use. See [verification notes](docs/verification.md).
 
 To run the interaction checks with an existing Playwright CLI installation, start a local server on port 8765 from the project root. Create an `artifacts` directory for screenshots and exports, then open the server in a dedicated Playwright CLI session and run `tests/browser-checks.js` with the CLI's `run-code --filename` command.
 
 The application makes no background network requests. It only opens external pages when you follow source links. No trackers, remote fonts, CDN scripts, or scroll animations are included.
+
+Two design skill collections were added on 11 December 2026: jakubkrehel/skills and emilkowalski/skills. Their metadata and selected instructions were read; they are not security-screened. Impeccable was already present. The prototype header uses a compact wordmark, with research dates in the footer.

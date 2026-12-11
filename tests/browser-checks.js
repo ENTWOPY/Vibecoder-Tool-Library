@@ -9,12 +9,12 @@ async page => {
  await page.setViewportSize({width:1440,height:1050});
  await page.reload();
  const all=await page.evaluate(()=>JSON.parse(document.getElementById('repo-data').textContent));
- ok(await count()===119,'119 repository rows');
- ok(new Set(all.map(r=>r.canonical.toLowerCase())).size===119,'Unique canonical identities');
+ ok(await count()===121,'121 repository rows');
+ ok(new Set(all.map(r=>r.canonical.toLowerCase())).size===121,'Unique canonical identities');
  ok(all.reduce((n,r)=>n+r.occurrences,0)===107,'All original links preserved');
  ok(all.filter(r=>r.origin==='Original collection').length===101,'101 original entries retained');
- ok(all.every(r=>r.github.checked==='2026-12-10'&&Number.isInteger(r.github.stars)&&Number.isInteger(r.github.forks)&&/^https:\/\/api.github.com\/repos\//.test(r.github.source)),'119 sourced GitHub snapshots');
- ok(all.filter(r=>r.securityStatus==='Not screened').length===99,'Security coverage remains explicit');
+ ok(all.every(r=>['2026-12-10','2026-12-11'].includes(r.github.checked)&&Number.isInteger(r.github.stars)&&Number.isInteger(r.github.forks)&&/^https:\/\/api.github.com\/repos\//.test(r.github.source)),'121 sourced GitHub snapshots');
+ ok(all.filter(r=>r.securityStatus==='Not screened').length===101,'Security coverage remains explicit');
  ok(await page.locator('[role=tab]').count()===8,'Eight navigable sections');
  ok(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)==='auto','No animated scrolling');
  await page.locator('#search').fill('obra/superpowers');
@@ -74,7 +74,7 @@ async page => {
  ok(await count()===1&&await page.locator('#repo-54 details').getAttribute('open')!==null,'Comparison opens the full repository details');
  await page.locator('#clearCompare').click();
  await page.locator('#tab-signals').click();
- ok(await page.locator('#signalRows tr').count()===119,'GitHub signals cover all repositories');
+ ok(await page.locator('#signalRows tr').count()===121,'GitHub signals cover all repositories');
  ok((await page.locator('#signalRows tr').first().innerText()).includes(highest.canonical),'GitHub signals sort by most stars');
  await page.locator('#signalCategory').selectOption('Data processing');
  ok(await page.locator('#signalRows tr').count()===2,'Signals category filter');
@@ -97,9 +97,9 @@ async page => {
  ok(await page.locator('.deferred').count()===4,'Four deferred decisions retained');
  await page.locator('#tab-security').focus();await page.keyboard.press('ArrowRight');
  ok(await page.locator('#method').isVisible(),'Keyboard tab navigation');
- ok((await page.locator('#method').innerText()).includes('All 119 repository metadata snapshots'),'Evidence description reflects refreshed metadata');
+ ok((await page.locator('#method').innerText()).includes('119 repository metadata snapshots'),'Evidence description reflects refreshed metadata');
  await page.locator('#tab-fresh').click();
- ok(await page.locator('#newRows .new-row').count()===18,'All additions retained');
+ ok(await page.locator('#newRows .new-row').count()===20,'All additions retained');
  await page.locator('#tab-stacks').click();
  ok(await page.locator('.stack').count()===8,'Eight practical stacks retained');
  await page.locator('#tab-library').click();await reset();
@@ -140,5 +140,6 @@ async page => {
  await page.locator('#mobileFilterToggle').click();await reset();await page.locator('#mobileFilterToggle').click();
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:base+'redesign-mobile.png'});
  ok(errors.length===0,'No JavaScript errors');ok(requests.length===0,'No external resource requests');
- return {passed:checks.length,checks,errors,requests};
+ for(const width of [320,375,390,414,560,800,1440]){await page.setViewportSize({width,height:900});ok(await page.locator('.brand h1').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+1),'Wordmark fits at '+width);ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Header no overflow '+width);}return {passed:checks.length,checks,errors,requests};
 }
+

@@ -199,7 +199,7 @@
     "extra": [],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -252,10 +252,15 @@
     "lastPush": "2026-12-10T09:01:31Z",
     "license": "Apache-2.0",
     "language": "Rust",
-    "extra": [],
+    "extra": [
+      {
+        "label": "Typesetting guidance reviewed 11 Dec",
+        "url": "https://github.com/pbakaus/impeccable/blob/main/plugin/skills/impeccable/reference/typeset.md"
+      }
+    ],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -820,7 +825,7 @@
     "extra": [],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -876,7 +881,7 @@
     "extra": [],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -1655,7 +1660,7 @@
     "extra": [],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -1711,7 +1716,7 @@
     "extra": [],
     "checked": "2026-12-07",
     "runtime": "Not tested",
-    "overlap": "Choose one primary design instruction suite: Impeccable, taste-skill or UI UX Pro Max. DESIGN.md is reference material; OpenDesign is a workspace; the WebGPU skill is a specialist add-on.",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
     "origin": "Original collection",
     "securityStatus": "Not screened",
     "securityNote": "This original entry was not individually security-screened in the December 8 refresh. Its previous documentation check is not security clearance.",
@@ -6972,5 +6977,128 @@
       "source": "https://api.github.com/repos/HKUDS/CLI-Anything"
     },
     "originalMetadata": null
+  },
+  {
+    "index": 119,
+    "id": "jakubkrehel/skills",
+    "canonical": "jakubkrehel/skills",
+    "url": "https://github.com/jakubkrehel/skills",
+    "category": "Interface design",
+    "type": "Skill collection",
+    "priorities": [
+      1,
+      1,
+      2
+    ],
+    "purpose": "Give coding agents focused reviews and fixes for typography, layout, accessibility and interface writing.",
+    "note": "Use better-typography and better-layout for a cramped dashboard or catalog. Pick the relevant skill instead of loading the entire collection. Complements Impeccable with specific interface checks.",
+    "tags": [
+      "Web apps",
+      "Design",
+      "Software with agents"
+    ],
+    "links": [
+      "https://github.com/jakubkrehel/skills",
+      "https://github.com/jakubkrehel/skills/blob/main/skills/better-typography/SKILL.md",
+      "https://github.com/jakubkrehel/skills/blob/main/skills/better-layout/SKILL.md"
+    ],
+    "occurrences": 0,
+    "verification": "Docs + metadata",
+    "maintenance": "No archive flag",
+    "readme": "https://github.com/jakubkrehel/skills/blob/main/README.md",
+    "metadata": "https://api.github.com/repos/jakubkrehel/skills",
+    "lastPush": "2026-12-11T02:07:51Z",
+    "license": "MIT",
+    "language": "Markdown",
+    "extra": [],
+    "checked": "2026-12-11",
+    "runtime": "Not tested",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
+    "origin": "Added 11 Dec 2026",
+    "securityStatus": "Not screened",
+    "securityNote": "README and selected design instructions were read directly. No installer or bundled code was run. Public scanner opinions are not security certification; the whole collection, dependencies and release artifacts were not audited. Review each selected skill and its permissions before installation.",
+    "securitySources": [
+      {
+        "label": "Reviewed design guidance",
+        "url": "https://github.com/jakubkrehel/skills/blob/main/skills/better-typography/SKILL.md"
+      }
+    ],
+    "securityChecked": null,
+    "trend": null,
+    "github": {
+      "fullName": "jakubkrehel/skills",
+      "url": "https://github.com/jakubkrehel/skills",
+      "stars": 13989,
+      "forks": 566,
+      "openIssues": 5,
+      "pushedAt": "2026-12-11T02:07:51Z",
+      "createdAt": "2026-07-10T08:58:36Z",
+      "archived": false,
+      "disabled": false,
+      "license": "MIT",
+      "checked": "2026-12-11",
+      "source": "https://api.github.com/repos/jakubkrehel/skills"
+    }
+  },
+  {
+    "index": 120,
+    "id": "emilkowalski/skills",
+    "canonical": "emilkowalski/skills",
+    "url": "https://github.com/emilkowalski/skills",
+    "category": "Interface design",
+    "type": "Skill collection",
+    "priorities": [
+      1,
+      1,
+      2
+    ],
+    "purpose": "Guide interface polish, interaction decisions and motion restraint for agent-built software.",
+    "note": "Use emil-design-eng to judge interaction details. Its animation skills are optional: frequent catalog actions should stay immediate. Overlaps with Impeccable and Jakub’s skills; choose guidance per task.",
+    "tags": [
+      "Web apps",
+      "Design",
+      "Software with agents"
+    ],
+    "links": [
+      "https://github.com/emilkowalski/skills",
+      "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md"
+    ],
+    "occurrences": 0,
+    "verification": "Docs + metadata",
+    "maintenance": "No archive flag",
+    "readme": "https://github.com/emilkowalski/skills/blob/main/README.md",
+    "metadata": "https://api.github.com/repos/emilkowalski/skills",
+    "lastPush": "2026-12-10T17:31:56Z",
+    "license": "MIT",
+    "language": "Markdown",
+    "extra": [],
+    "checked": "2026-12-11",
+    "runtime": "Not tested",
+    "overlap": "Impeccable provides broad design critique and finishing workflows; Jakub’s collection offers focused typography, layout and accessibility guidance; Emil’s emphasizes interaction and animation judgment. They overlap as agent instructions, not application dependencies.",
+    "origin": "Added 11 Dec 2026",
+    "securityStatus": "Not screened",
+    "securityNote": "README and selected design instructions were read directly. No installer or bundled code was run. Public scanner opinions are not security certification; the whole collection, dependencies and release artifacts were not audited. Review each selected skill and its permissions before installation.",
+    "securitySources": [
+      {
+        "label": "Reviewed design guidance",
+        "url": "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md"
+      }
+    ],
+    "securityChecked": null,
+    "trend": null,
+    "github": {
+      "fullName": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "stars": 64642,
+      "forks": 3893,
+      "openIssues": 6,
+      "pushedAt": "2026-12-10T17:31:56Z",
+      "createdAt": "2026-03-16T13:52:31Z",
+      "archived": false,
+      "disabled": false,
+      "license": "MIT",
+      "checked": "2026-12-11",
+      "source": "https://api.github.com/repos/emilkowalski/skills"
+    }
   }
 ]
