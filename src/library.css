@@ -29,3 +29,5 @@
  .toolbar select{font-size:16px;max-width:150px;min-height:44px}
  .compare-slot select,.signal-controls input{font-size:16px}
 }
+@media(max-width:800px){.app-header{gap:12px}.brand{min-width:0;flex:1}.brand>div:last-child{min-width:0}.brand-mark{flex-shrink:0}.edition{flex-shrink:0;white-space:nowrap}.edition span{white-space:nowrap}}
+@media(max-width:380px){.app-header{flex-wrap:wrap;padding-block:12px;gap:7px}.brand{flex-basis:100%}.edition{margin-left:41px}}
