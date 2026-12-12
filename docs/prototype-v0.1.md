@@ -1,52 +1,45 @@
-# Prototype v0.1 functionality
-Recorded 11 December 2026. Baseline: 8f911309b8e6656b328dec8dd1f39ba9762dffc4.
-Branch: prototype/v0.1. Deployment target: Vercel Preview. This is a prototype, not a production release.
+# Prototype v0.1
 
-## Library
-- 119 unique repositories: 101 original entries from 107 links plus 18 additions.
-- Search across repository identity, purpose, notes, tags, language, overlap, security notes and bookmarks.
-- Combined category, project tag, repository type, priority, evidence, maintenance, collection and security filters.
-- Project focus: all work, automation, data pipelines or software with agents; focus changes priority ranking.
-- Quick filters for additions, security flags, shortlist, data pipelines, CI/CD and maintenance concerns.
-- Sort by priority, repository name, category, evidence or GitHub stars.
-- Expand entries for adoption guidance, three project priorities, alternatives, security sources, metadata and retained subpaths.
-- Save/unsave entries locally; saved-only view; storage failure falls back to the session.
-- Reset filters and explanatory empty states.
+The [live prototype](https://vibecoder-tool-library-prototype.vercel.app) follows releases from prototype/v0.1. GitHub main remains separate. Issue #5 records this guide.
 
-## Comparison
-- Up to three repositories side by side.
-- Add from library rows, related suggestions, overlap groups or GitHub signals.
-- Native category-grouped selectors; duplicate prevention; remove or replace selections; clear comparison.
-- Task presets: web extraction, scheduling, document ingestion, data analysis and coding workflows.
-- Shared tags and explanations distinguishing alternatives from complementary tools.
-- Compare purposes, types, project priorities, adoption notes, overlap, stars, forks, push dates, archive status, combined issue/PR counts, licenses and evidence.
-- Separate security status, permission notes, sources, research dates and runtime-testing limitations.
-- Selection tray and full-entry navigation. Comparison selection lasts for the page session.
+## History
 
-## GitHub signals
-- All 119 repositories have dated metadata snapshots from 10 December 2026.
-- Search and category filter; sort by stars, forks, most recent push or name.
-- Stars and forks indicate popularity, not safety. No synthetic trust score or GitHub endorsement.
-- Security screening remains limited to 20 entries; 99 originals are explicitly Not screened.
+| Commit | Change |
+| --- | --- |
+| e9dcc7d37 | Record prototype v0.1 functionality and preview scope |
+| ed0cd919a | Record prototype deployment and clarify environment label |
+| b4409077e | Improve prototype mobile touch controls and comparison tray layout |
+| c7736b1ba | Keep prototype update date readable on mobile |
+| 43e8a552d | Simplify prototype wordmark and add focused design skill collections |
+| 89e29f87f | Polish desktop and mobile comparisons, add colored tags and dark mode |
+| fe42f989a | Shorten section labels and comparison guidance (#2) |
+| d3fb9ead6 | Add on-demand GitHub discovery with unreviewed results (#1) |
+| 6c265f8e6 | #3 Double-click or double-tap a project priority to restore All work. Search, saved items and filters stay intact. |
+| d43a7b515 | #4 Library dates, newest-first sorting and date groups. |
+| fb2206db3 | #6 Shared additions through Supabase. Depends on #4. |
 
-## Other sections
-- New additions: 18 entries grouped by role, suggested trials, observed chart positions and selection rationale.
-- Practical stacks: eight combinations with component roles, alternatives, adoption checks and unnecessary components.
-- Overlap: category explanations, related repository navigation and comparison entry points.
-- Security review: status definitions, LiteLLM correction, sourced cautions, four deferred candidates and scope limits.
-- Evidence: methodology, research dates, deduplication, priority definitions, original bookmark counts and glossary.
+## What visitors can do
 
-## Export, accessibility and operation
-- Filtered CSV, full JSON and saved-items JSON downloads.
-- Slash shortcut focuses search; arrow/Home/End navigation for section tabs; focus indicators and labeled controls.
-- Collapsible mobile filters, active-filter count and horizontally scrollable comparison tables.
-- Responsive layouts checked at 320, 390, 800 and desktop widths.
-- Single HTML file with embedded CSS, JavaScript and data; works offline.
-- No accounts, backend, live refresh, background requests, trackers, CDN assets or scroll animations.
-- Source links open upstream pages; saved data is browser-specific and does not sync.
-- Standard-library Python build from editable source and JSON data.
-- Existing validation: 80 browser checks passed; see verification.md.
-- Listed tools themselves were not runtime-tested; this is not a code audit or malware guarantee.
+- Search 121 bundled repositories, filter by role, evidence and maintenance, prioritize for three project types, save locally, and export filtered CSV or JSON. Press / to focus search. Arrow keys navigate sections. Themes follow the device until changed locally.
+- Compare up to three entries by task, role, activity and security evidence. Desktop uses columns. Phones stack tools under each criterion. GitHub signals, overlap groups, practical stacks, security notes and evidence explain the curated recommendations.
+- Scan GitHub manually by keyword, creation window and sort order. This checks up to 50 search results and skips known identities. The creation window describes upstream projects. Library dates describe when entries joined this collection.
+- The original 101 records have no individual addition dates. 18 were added on 8 December 2026 and two on 11 December. Later public entries use the database timestamp in UTC. Sort by Newest added or open New additions.
+- Save is private to this browser. Add to library asks for confirmation and publishes to everyone. Other visitors see changes on reload. Community entries participate in search, filtering, comparisons and exports. They carry no editorial priority, overlap assessment or security screen. They do not update curated stacks or historical research counts.
 
-## Future changes
-This document records implemented behavior, not a commitment to future features. Keep subsequent prototype work off main until explicitly promoted.
+## Shared service and limits
+
+The free Singapore project vibecoder-prototype serves the library function. GET loads public metadata on startup. POST accepts a repository name and obtains metadata directly from GitHub. The function requires no visitor login. It rejects bundled aliases, forks, archived, disabled, private or unavailable projects and projects older than 367 days. Only the server uses database credentials. Direct anonymous table access is disabled. Never include secrets in HTML.
+
+Unique GitHub IDs and case-insensitive names prevent repeats. The global limits are 30 successful submissions per rolling day and 500 stored entries. These caps do not prevent spam, malicious projects or quota exhaustion. Review community entries before installing anything. A maintainer can remove a specific row in Supabase after verifying its GitHub ID. Visitors cannot edit or remove entries. An outage leaves bundled data usable. Shared entries require connectivity.
+
+## Release and rollback
+
+1. On prototype/v0.1, inspect the issue and commit, check for uncommitted changes, and record the deployed commit. Preserve a backup of shared records before changing the database.
+2. Use git revert with the chosen commit hash to create a new undo commit. Revert #6 before #4 if removing dates. For conflicts in generated files, resolve source changes first and run python scripts/build.py. Keep index.html and the generated catalog file, when present, together with the sources. Avoid force pushes.
+3. Test locally using the README procedure. Run tests/browser-checks.js, tests/scan.js and tests/shared.js in a dedicated browser. The last test simulates publication. Check both themes, priority reset, dates, offline fallback and mobile comparison. Verify a live submission only with a designated test repository and remove it afterward.
+4. Publish only to prototype/v0.1 and deploy that exact commit to the Vercel prototype project. Verify the live alias. For urgent recovery, redeploy the previous working frontend commit first.
+5. The Supabase service has its own lifecycle. Reverting HTML cannot disable public submissions. To stop writes, deploy a GET-only version of the library function that rejects POST. Keep the table intact. To restore service, deploy the matching function and catalog from the working commit. Review migration history before applying any new migrations. Never reset the database as part of a frontend rollback.
+
+## Verification on 12 December 2026
+
+100 browser checks passed on the bundled catalog. Separate checks covered touch reset, scan failure states, canceling an addition, duplicate filtering, persistence, and a real cross-browser submission using the project repository. The temporary record was removed.

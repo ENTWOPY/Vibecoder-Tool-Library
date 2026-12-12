@@ -4,11 +4,13 @@ A searchable, offline repository library for automation, data pipelines, and sof
 
 121 repositories, with plain-English purposes, project priorities, overlap guidance, retained subpath bookmarks, dated research, and security notes.
 
+[Prototype history, operating limits and rollback guide](docs/prototype-v0.1.md)
+
 ## Use it
 
 Download `index.html` and open it in a modern browser. It contains the styles, scripts, and repository data. No installation, account, API key, or server is required.
 
-- **Library:** search, combine filters, rank by project focus, and save a personal shortlist.
+- **Library:** search, combine filters, rank by project focus, and save a personal shortlist. Double-click or double-tap a priority to restore All work. Sort by Newest added for library dates.
 - **Compare:** place up to three repositories side by side. Use task presets or choose tools from library rows, overlap groups, or GitHub signals.
 - **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Use Add to library to publish a repository for everyone. Confirm before submitting. Community entries are unreviewed and unrated. No code is installed.
 - **GitHub signals:** compare stars, forks, last push, archive status, and documented security findings. Popularity is not a trust score.
@@ -23,7 +25,7 @@ Saved selections use local browser storage when available. Export them to move b
 
 - Original collection research: 7 December 2026.
 - 18 additions and limited security screening: 8 December 2026.
-- GitHub metadata for all 121 repositories: 10 December 2026.
+- GitHub metadata for the 121 bundled repositories was checked on 10 and 11 December 2026.
 
 120 entries have reviewed READMEs and repository metadata. One has metadata only. Security screening covers the 18 additions and two original entries; the other 101 are explicitly **Not screened**. Metadata updates do not imply a new security review.
 
@@ -41,6 +43,8 @@ src/template.html      Page structure and explanatory content
 src/library.css        Responsive visual design
 src/app.js             Search, filters, saved items, exports, and stacks
 src/comparison.js      Comparisons and GitHub signals
+src/scan.js            GitHub discovery and shared library
+supabase/              Shared entry migration and public function
 scripts/build.py       Standard-library Python build
 tests/browser-checks.js Browser interaction checks
 ```
