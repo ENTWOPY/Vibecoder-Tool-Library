@@ -15,11 +15,11 @@ function renderComparison(){
  $('comparePickers').innerHTML=Array.from({length:3},(_,i)=>`<div class="compare-slot"><label for="compareSelect${i}">Repository ${i+1}</label><select id="compareSelect${i}" data-compare-slot="${i}">${comparisonOptions(compared[i])}</select></div>`).join('');
  const selected=compared.map(byIndex),first=selected[0];
  const suggestions=first?DATA.filter(r=>r.category===first.category&&!compared.includes(r.index)).sort((a,b)=>rank(b)-rank(a)).slice(0,8):[];
- $('suggestedPeers').innerHTML=suggestions.length?`<p>Also in ${esc(first.category)}. Check each tool's role before treating it as a substitute.</p>${suggestions.map(r=>`<button class="peer" data-compare="${r.index}" aria-pressed="false" aria-label="Compare ${esc(r.canonical.split('/')[1])}">${esc(r.canonical.split('/')[1])}</button>`).join('')}`:'';
- if(!selected.length){$('comparisonContent').innerHTML='<div class="empty"><h3>Choose tools to compare</h3><p>Use a task above, select a repository, or choose Compare from any library entry.</p></div>';return;}
+ $('suggestedPeers').innerHTML=suggestions.length?`<p>Also in ${esc(first.category)}</p>${suggestions.map(r=>`<button class="peer" data-compare="${r.index}" aria-pressed="false" aria-label="Compare ${esc(r.canonical.split('/')[1])}">${esc(r.canonical.split('/')[1])}</button>`).join('')}`:'';
+ if(!selected.length){$('comparisonContent').innerHTML='<div class="empty"><p>Choose up to three repositories.</p></div>';return;}
  const shared=selected.length>1?selected[0].tags.filter(t=>selected.slice(1).every(r=>r.tags.includes(t))):[];
  const categoryCount=new Set(selected.map(r=>r.category)).size;
- const note=selected.length<2?'Add a second tool to compare its role and tradeoffs.':categoryCount===1?'These tools share a category. Read the purpose and adoption notes to decide whether they are alternatives or complementary parts.':'These tools span different categories. They may complement one another; comparing them does not make them direct alternatives.';
+ const note=selected.length<2?'Add another tool.':categoryCount===1?'Same category':'Different categories';
  const row=(label,fn)=>`<tr><th scope="row">${label}</th>${selected.map(r=>`<td><span class="comparison-repo-name" aria-hidden="true">${esc(r.canonical)}</span><div>${fn(r)}</div></td>`).join('')}</tr>`;
  const section=label=>`<tr class="group-row" id="compare-${label.startsWith('Purpose')?'fit':label.startsWith('GitHub')?'github':'security'}"><th colspan="${selected.length+1}">${label}</th></tr>`;
  const metric=(n,note)=>`<span class="metric">${number(n)}</span><span class="metric-note">${note}</span>`;
@@ -44,7 +44,7 @@ function renderComparison(){
  row('Security sources',r=>r.securitySources.length?'<ul class="sources">'+r.securitySources.map(s=>'<li>'+link(s.url,s.label)+'</li>').join('')+'</ul>':'Not screened; no safety conclusion')+
  row('Documentation evidence',r=>esc(r.verification)+'<br><span class="meta">Checked '+esc(r.checked)+'</span>')+
  row('Runtime testing',()=> 'Not tested in your environment')+
- '</tbody></table></div><p class="meta">Fit priorities are this library’s judgments for your project types. GitHub does not endorse them. No combined trust score is calculated. Dates distinguish metadata refreshes from documentation and security research.</p>';
+ '</tbody></table></div><p class="meta">Priorities reflect project fit. GitHub provides no trust score.</p>';
 }
 function renderSignals(){
  const terms=$('signalSearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean),cat=$('signalCategory').value,sort=$('signalSort').value;

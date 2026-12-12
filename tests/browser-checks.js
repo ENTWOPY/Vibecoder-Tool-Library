@@ -64,7 +64,7 @@ async page => {
  await page.locator('#suggestedPeers [data-compare="102"]').click();
  ok(await page.locator('#compareCount').textContent()==='2','Add related tool to comparison');
  await page.locator('#compareSelect2').selectOption('103');
- ok(await page.locator('#compareCount').textContent()==='3'&&(await page.locator('.comparison-note').innerText()).includes('different categories'),'Cross-category comparison explained');
+ ok(await page.locator('#compareCount').textContent()==='3'&&(await page.locator('.comparison-note').innerText()).toLowerCase().includes('different categories'),'Cross-category comparison explained');
  await page.locator('[data-remove-compare="102"]').click();
  ok(await page.locator('#compareCount').textContent()==='2'&&await page.locator('.compare-table thead th').count()===3,'Remove a selected column');
  await page.locator('#tab-overlap').click();
