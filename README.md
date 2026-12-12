@@ -10,7 +10,7 @@ Download `index.html` and open it in a modern browser. It contains the styles, s
 
 - **Library:** search, combine filters, rank by project focus, and save a personal shortlist.
 - **Compare:** place up to three repositories side by side. Use task presets or choose tools from library rows, overlap groups, or GitHub signals.
-- **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Results are unreviewed, temporary, and never installed or imported.
+- **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Use Add to library to publish a repository for everyone. Confirm before submitting. Community entries are unreviewed and unrated. No code is installed.
 - **GitHub signals:** compare stars, forks, last push, archive status, and documented security findings. Popularity is not a trust score.
 - **Practical stacks:** eight small combinations with adoption checks and alternatives.
 - **New additions, Overlap, Security review, Evidence:** inspect the decisions and their sources.
@@ -55,10 +55,10 @@ No npm dependencies or frontend framework are needed. Keep `index.html` in the s
 
 ## Validation
 
-The current version passed 94 browser checks covering comparison selection limits, duplicate prevention, related-tool suggestions, sorting, filtering, saved items, exports, keyboard navigation, mobile widths, and offline use. See [verification notes](docs/verification.md).
+The current version passed 100 browser checks covering comparison selection limits, duplicate prevention, related-tool suggestions, sorting, filtering, saved items, exports, keyboard navigation, mobile widths, and offline use. See [verification notes](docs/verification.md).
 
 To run the interaction checks with an existing Playwright CLI installation, start a local server on port 8765 from the project root. Create an `artifacts` directory for screenshots and exports, then open the server in a dedicated Playwright CLI session and run `tests/browser-checks.js` with the CLI's `run-code --filename` command.
 
-The application makes no background network requests. Scan GitHub sends a request to the public GitHub search API only on submission. All other sections work offline. No trackers, remote fonts, CDN scripts, or scroll animations are included.
+On load, the library requests shared entries from Supabase. Search sends keywords to GitHub on submission. Add sends a repository name for server verification. The 121 bundled records work offline. No trackers, remote fonts, CDN scripts, or scroll animations are included.
 
 Two design skill collections were added on 11 December 2026: jakubkrehel/skills and emilkowalski/skills. Their metadata and selected instructions were read; they are not security-screened. Impeccable was already present. The prototype header uses a compact wordmark, with research dates in the footer.

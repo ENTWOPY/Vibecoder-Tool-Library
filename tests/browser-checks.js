@@ -5,8 +5,9 @@ async page => {
  const reset=()=>page.locator('#reset').click();
  const base='artifacts/';
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8765/'))requests.push(r.url());});
+ page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8765/')&&!r.url().endsWith('/functions/v1/library'))requests.push(r.url());});
  await page.setViewportSize({width:1440,height:1050});
+ await page.route('**/functions/v1/library',route=>route.fulfill({json:[]}));
  await page.reload();
  const all=await page.evaluate(()=>JSON.parse(document.getElementById('repo-data').textContent));
  ok(await count()===121,'121 repository rows');
@@ -149,7 +150,7 @@ async page => {
  await page.locator('#tab-library').click();await page.locator('#clearCompare').click();
  await page.locator('#mobileFilterToggle').click();await reset();await page.locator('#mobileFilterToggle').click();
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:base+'redesign-mobile.png'});
- ok(errors.length===0,'No JavaScript errors');ok(requests.length===0,'No external resource requests');
- for(const width of [320,375,390,414,560,800,1440]){await page.setViewportSize({width,height:900});ok(await page.locator('.brand h1').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+1),'Wordmark fits at '+width);ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Header no overflow '+width);}return {passed:checks.length,checks,errors,requests};
+ ok(errors.length===0,'No JavaScript errors');ok(requests.length===0,'No unexpected external requests');
+ for(const width of [320,375,390,414,560,800,1440]){await page.setViewportSize({width,height:900});ok(await page.locator('.brand h1').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+1),'Wordmark fits at '+width);ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Header no overflow '+width);}await page.unroute('**/functions/v1/library');return {passed:checks.length,checks,errors,requests};
 }
 

@@ -42,6 +42,11 @@
          Number(repo.stargazers_count).toLocaleString()+' stars',repo.language,
          'Created '+repo.created_at.slice(0,10),'Unreviewed'
        ].filter(Boolean).join(' · ');
+       const add=document.createElement('button');
+       add.type='button';
+       add.textContent='Add to library';
+       add.onclick=()=>publish(name,add);
+       item.append(add);
        rows.append(item);
      }
      const count=rows.childElementCount;
@@ -54,4 +59,73 @@
      controls.forEach(c=>c.disabled=false);
    }
  });
+ const endpoint='https://eugqerulxihycwidqypp.supabase.co/functions/v1/library';
+ const category='Community additions';
+ function include(entry){
+   const {repo,meta,added_at,github_id}=entry;
+   if(typeof repo!=='string'||!/^[a-z0-9-]+\/[\w.-]+$/i.test(repo)||!Number.isSafeInteger(github_id)||known.has(repo.toLowerCase()))return;
+   const addedOn=added_at.slice(0,10);
+   const source='https://api.github.com/repos/'+repo;
+   const record={
+     index:1000+github_id,id:repo.toLowerCase(),canonical:repo,url:'https://github.com/'+repo,
+     community:true,category,type:'Unclassified',priorities:[-1,-1,-1],tags:['Community'],
+     purpose:meta.description||'No description',note:'Unreviewed GitHub submission.',overlap:'Not assessed',
+     verification:'Metadata only',maintenance:'Maintenance unverified',license:meta.license||'Unverified',
+     language:meta.language||'Unverified',lastPush:meta.pushedAt,metadata:source,checked:'Not reviewed',
+     securityStatus:'Not screened',securityNote:'No security review. Treat repository content as untrusted.',
+     securitySources:[],extra:[],links:[],occurrences:0,origin:'Added '+addedOn,addedOn,
+     github:{...meta,source,checked:addedOn,archived:false}
+   };
+   DATA.push(record);
+   known.add(record.id);
+   if(!compareCategories.includes(category)){
+     compareCategories.push(category);
+     for(const [id,value] of [['category',category],['signalCategory',category],['tag','Community'],['kind',record.type]]){
+       $(id).add(new Option(value,value));
+     }
+   }
+   return record;
+ }
+ function updateLibrary(){
+   refreshAdditions();
+   render();
+   if(!$('signals').hidden)renderSignals();
+   if(!$('compare').hidden)renderComparison();
+ }
+ async function loadShared(){
+   try{
+     const res=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+     if(!res.ok)throw Error();
+     const entries=await res.json();
+     if(entries.map(include).some(Boolean))updateLibrary();
+     $('sharedStatus').textContent='';
+     return true;
+   }catch{
+     $('sharedStatus').textContent='Community updates unavailable. Refresh to retry.';
+     return false;
+   }
+ }
+ async function publish(name,button){
+   if(!confirm('Add '+name+' to the public library for everyone? It will be marked unreviewed.'))return;
+   button.disabled=true;
+   button.textContent='Adding…';
+   try{
+     const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+       credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000),
+       body:JSON.stringify({repo:name})});
+     if(res.status===409)await loadShared();
+     else if(res.ok){include(await res.json());updateLibrary();}
+     else throw Error(res.status);
+     const record=DATA.find(r=>[r.id.toLowerCase(),r.canonical.toLowerCase()].includes(name.toLowerCase()));
+     button.textContent=record?'View in library':'Already in library';
+     button.disabled=!record;
+     button.onclick=()=>openRepo(record.index);
+     toast(res.status===409?'Already in library':'Added to the public library');
+   }catch(error){
+     button.disabled=false;
+     button.textContent='Retry add';
+     toast(error.message==='429'?'Submission limit reached. Try later.':['404','422'].includes(error.message)?'Repository unavailable or ineligible.':'Could not add. Check your connection.');
+   }
+ }
+ loadShared();
 }

@@ -3,3 +3,4 @@ __pycache__/
 .playwright-cli/
 artifacts/
 .DS_Store
+supabase/.temp/

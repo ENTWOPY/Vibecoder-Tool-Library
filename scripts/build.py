@@ -14,3 +14,7 @@ script = script.replace("__SCAN__", (ROOT / "src/scan.js").read_text(encoding="u
 output = template.replace("__STYLE__", style).replace("__SCRIPT__", script).replace("__DATA__", payload)
 (ROOT / "index.html").write_bytes(output.encode("utf-8"))
 print(f"Built index.html with {len(data)} repositories")
+
+# Exclude bundled identities and previous owners from public submissions.
+catalog = ROOT / "supabase/functions/library/catalog.json"
+catalog.write_bytes(json.dumps(sorted({row[field].lower() for row in data for field in ("id", "canonical")}), indent=2).encode())

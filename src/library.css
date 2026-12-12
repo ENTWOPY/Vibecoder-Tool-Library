@@ -109,3 +109,4 @@ html[data-theme="dark"] .compare-table .group-row th{background:var(--soft);colo
 @media(max-width:700px){#scanSubmit{width:100%}#scanForm button{min-height:44px}}
 
 .repo-category time.new-label{display:block;margin:4px 0 0;font-size:12px;white-space:nowrap;letter-spacing:0;text-transform:none;color:var(--muted)}
+#scanRows button{margin-top:10px;min-height:40px;padding:7px 12px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px}#scanRows button:disabled{opacity:.65}@media(max-width:700px){#scanRows button{min-height:44px}}
