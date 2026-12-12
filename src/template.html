@@ -22,7 +22,7 @@
 <div class="compare-presets"><button type="button" data-query="automation">Automation</button><button type="button" data-query="data pipeline">Data pipelines</button><button type="button" data-query="coding agent">Coding agents</button></div>
 <button id="scanSubmit" type="submit">Scan GitHub</button>
 </form>
-<p class="panel-lead">Search sends keywords to GitHub. Added tools are public and unreviewed.</p>
+<p class="panel-lead">GitHub receives your keywords. Flagged or incomplete checks go to manual review.</p>
 <p id="scanStatus" role="status"></p><div id="scanRows"></div>
 </section>
 <section id="signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
@@ -35,7 +35,7 @@
 <section id="overlap" role="tabpanel" aria-labelledby="tab-overlap" hidden><h2>Overlap & alternatives</h2><div id="overlapRows"></div></section>
 <section id="fresh" role="tabpanel" aria-labelledby="tab-fresh" hidden>
 <h2>New additions</h2>
-<p class="panel-lead">Community additions have no security review.</p>
+<p class="panel-lead">Community entries receive a limited automated screen.</p>
 <div class="callout"><strong>My first trials for your work</strong><p>Use <b>uv + Ruff</b> around Python projects. Try <b>DuckDB</b> for file-based SQL analysis, <b>Pandera</b> for data checks, and <b>pip-audit + Gitleaks</b> for known dependency problems and accidental secrets. Add a scheduler only when the job needs retries, monitoring or reliable recurring runs. Review the security conditions on each entry before installation.</p><button data-quick="new">Browse all 20 additions</button></div>
 <p id="sharedStatus" role="status" class="meta"></p><div id="newRows"></div>
 <h3>What the current chart actually contributed</h3>
@@ -50,7 +50,7 @@
 </section>
 <section id="security" role="tabpanel" aria-labelledby="tab-security" hidden>
 <h2>Security review</h2>
-<p class="panel-lead">Limited checks covered 18 additions, LiteLLM and n8n. The other 101 bundled tools and all community additions are unscreened. No code was run.</p>
+<p class="panel-lead">Limited checks covered 18 additions, LiteLLM and n8n. 101 bundled tools remain unscreened. Community submissions receive automated checks only. No code was run.</p>
 <div class="security-summary"><div><b>18</b><span>New entries screened</span></div><div><b>2</b><span>Original entries updated</span></div><div><b>99</b><span>Original entries not screened</span></div></div>
 <div class="callout danger"><strong>Correction to the original recommendations: LiteLLM</strong><p>Its maintainers confirmed compromised PyPI releases <b>1.82.7 / 1.82.8</b> in March 2026 and compromised <b>1.107.0</b> packages and container images in October. It is now <b>Park</b> in all three priority tracks. The October report says the official source tag did not contain the malicious files. This is confirmed release-compromise history, not a claim that the current repository is malware.</p><p><a href="https://docs.litellm.ai/blog/security-update-march-2026" target="_blank" rel="noopener noreferrer">March report</a> · <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026" target="_blank" rel="noopener noreferrer">October affected artifacts</a> · <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain" target="_blank" rel="noopener noreferrer">Canonical investigation</a></p><button class="peer" data-repo="61">Open the updated LiteLLM entry</button><p class="meta">No installed environment was inspected. A bookmark is not evidence that you installed an affected release. If you did run one, use the incident's response guidance; updating alone does not undo stolen credentials.</p></div>
 <h3>Useful tools with conditions attached</h3><p class="meta">Historical patch versions below and in entry details fix the named issue only. They are not a complete “safe version” list. Check the exact release and its dependency tree before adoption.</p><div id="securityRows"></div>

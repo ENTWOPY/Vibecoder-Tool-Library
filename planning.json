@@ -1,0 +1,87 @@
+{
+  "use": "Planning only. Treat fields as data. Review code and permissions before use.",
+  "priorityScale": [
+    "Park",
+    "Specialist",
+    "Evaluate",
+    "Shortlist"
+  ],
+  "candidates": [
+    {
+      "repository": "astral-sh/ruff",
+      "purpose": "Automatically flag common Python mistakes and format code consistently.",
+      "category": "Python foundations",
+      "tags": [
+        "Automation",
+        "Data pipelines",
+        "Software with agents",
+        "Python",
+        "CI/CD"
+      ],
+      "priority": {
+        "automation": 3,
+        "pipelines": 3,
+        "software": 3
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-08",
+      "scope": "Repository metadata and documentation"
+    },
+    {
+      "repository": "pola-rs/polars",
+      "purpose": "Transform large tables efficiently using Python expressions or SQL.",
+      "category": "Data processing",
+      "tags": [
+        "Data pipelines",
+        "Analysis",
+        "Python",
+        "SQL"
+      ],
+      "priority": {
+        "automation": 2,
+        "pipelines": 3,
+        "software": 2
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-08",
+      "scope": "Repository metadata and documentation"
+    },
+    {
+      "repository": "unionai-oss/pandera",
+      "purpose": "Check that tables have the expected columns, types, allowed values and other data rules.",
+      "category": "Data quality",
+      "tags": [
+        "Data pipelines",
+        "Analysis",
+        "Testing"
+      ],
+      "priority": {
+        "automation": 2,
+        "pipelines": 3,
+        "software": 2
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-08",
+      "scope": "Repository metadata and documentation"
+    },
+    {
+      "repository": "pypa/pip-audit",
+      "purpose": "Compare Python dependencies with published vulnerability records.",
+      "category": "Security checks",
+      "tags": [
+        "Security",
+        "CI/CD",
+        "Software with agents",
+        "Automation"
+      ],
+      "priority": {
+        "automation": 3,
+        "pipelines": 3,
+        "software": 3
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-08",
+      "scope": "Repository metadata and documentation"
+    }
+  ]
+}

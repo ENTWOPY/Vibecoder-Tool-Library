@@ -24,7 +24,7 @@ The [live prototype](https://vibecoder-tool-library-prototype.vercel.app) follow
 - Compare up to three entries by task, role, activity and security evidence. Desktop uses columns. Phones stack tools under each criterion. GitHub signals, overlap groups, practical stacks, security notes and evidence explain the curated recommendations.
 - Scan GitHub manually by keyword, creation window and sort order. This checks up to 50 search results and skips known identities. The creation window describes upstream projects. Library dates describe when entries joined this collection.
 - The original 101 records have no individual addition dates. 18 were added on 8 December 2026 and two on 11 December. Later public entries use the database timestamp in UTC. Sort by Newest added or open New additions.
-- Save is private to this browser. Add to library asks for confirmation and publishes to everyone. Other visitors see changes on reload. Community entries participate in search, filtering, comparisons and exports. They carry no editorial priority, overlap assessment or security screen. They do not update curated stacks or historical research counts.
+- Save is private to this browser. Add to library asks for confirmation and publishes to everyone. Other visitors see changes on reload. Community entries participate in search, filtering, comparisons and exports. They have no editorial priority or overlap assessment. [Automated screening and holds](screening.md) apply before publication. They do not update curated stacks or historical research counts.
 
 ## Shared service and limits
 

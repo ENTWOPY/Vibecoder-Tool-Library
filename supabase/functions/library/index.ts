@@ -1,3 +1,4 @@
+import {screen} from "./screen.mjs";
 import names from "./catalog.json" with { type: "json" };
 const known = new Set(names);
 const endpoint = Deno.env.get("SUPABASE_URL") + "/rest/v1/library_entries";
@@ -33,11 +34,23 @@ Deno.serve(async req=>{
     if(known.has(g.full_name.toLowerCase()))return reply({},409);
     if(g.fork || g.private || g.archived || g.disabled || g.visibility!=="public" ||
        Date.parse(g.created_at)<Date.now()-367*86400000)return reply({},422);
-    const meta={description:(g.description||"").slice(0,400),language:g.language,
+    const check=await screen(g);
+    if(check.reasons.length){
+      const queue=await fetch(endpoint.replace('library_entries','library_review'),{
+        method:'POST',headers:db,body:JSON.stringify({
+          target:'https://github.com/'+g.full_name,github_id:g.id,repo:g.full_name,
+          revision:check.revision,reasons:check.reasons
+        })
+      });
+      if(!queue.ok&&queue.status!==409)return reply({},queue.status===429?429:503);
+      return reply({status:'review'},202);
+    }
+    const meta={revision:check.revision,screen:'limited-v1',fileCount:check.fileCount,description:(g.description||"").slice(0,400),language:g.language,
       license:g.license?.spdx_id,stars:g.stargazers_count,forks:g.forks_count,
       pushedAt:g.pushed_at,openIssues:g.open_issues_count,createdAt:g.created_at};
     const result=await fetch(endpoint,{method:"POST",headers:{...db,Prefer:"return=representation"},
       body:JSON.stringify({github_id:g.id,repo:g.full_name,meta})});
+    if(result.status===423)return reply({status:"review"},202);
     if(!result.ok)return reply({},[409,429].includes(result.status)?result.status:503);
     return reply((await result.json())[0],201);
   }catch{return reply({},503);}

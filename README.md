@@ -6,13 +6,15 @@ A searchable, offline repository library for automation, data pipelines, and sof
 
 [Prototype history, operating limits and rollback guide](docs/prototype-v0.1.md)
 
+[Security screening and manual review](docs/screening.md) · [Agent planning data](planning.json)
+
 ## Use it
 
 Download `index.html` and open it in a modern browser. It contains the styles, scripts, and repository data. No installation, account, API key, or server is required.
 
 - **Library:** search, combine filters, rank by project focus, and save a personal shortlist. Double-click or double-tap a priority to restore All work. Sort by Newest added for library dates.
 - **Compare:** place up to three repositories side by side. Use task presets or choose tools from library rows, overlap groups, or GitHub signals.
-- **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Use Add to library to publish a repository for everyone. Confirm before submitting. Community entries are unreviewed and unrated. No code is installed.
+- **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Use Add to library to publish a repository for everyone. Confirm before submitting. Flagged or incomplete checks go to private review. Published community entries are automatically screened and unrated. No code is installed.
 - **GitHub signals:** compare stars, forks, last push, archive status, and documented security findings. Popularity is not a trust score.
 - **Practical stacks:** eight small combinations with adoption checks and alternatives.
 - **New additions, Overlap, Security review, Evidence:** inspect the decisions and their sources.

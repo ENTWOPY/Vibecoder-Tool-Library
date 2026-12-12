@@ -63,7 +63,7 @@
  const category='Community additions';
  function include(entry){
    const {repo,meta,added_at,github_id}=entry;
-   if(typeof repo!=='string'||!/^[a-z0-9-]+\/[\w.-]+$/i.test(repo)||!Number.isSafeInteger(github_id)||known.has(repo.toLowerCase()))return;
+   if(meta?.screen!=='limited-v1'||!/^[a-f0-9]{40}$/.test(meta.revision)||typeof repo!=='string'||!/^[a-z0-9-]+\/[\w.-]+$/i.test(repo)||!Number.isSafeInteger(github_id)||known.has(repo.toLowerCase()))return;
    const addedOn=added_at.slice(0,10);
    const source='https://api.github.com/repos/'+repo;
    const record={
@@ -72,8 +72,10 @@
      purpose:meta.description||'No description',note:'Unreviewed GitHub submission.',overlap:'Not assessed',
      verification:'Metadata only',maintenance:'Maintenance unverified',license:meta.license||'Unverified',
      language:meta.language||'Unverified',lastPush:meta.pushedAt,metadata:source,checked:'Not reviewed',
-     securityStatus:'Not screened',securityNote:'No security review. Treat repository content as untrusted.',
-     securitySources:[],extra:[],links:[],occurrences:0,origin:'Added '+addedOn,addedOn,
+     securityStatus:'Limited screen',securityChecked:addedOn,
+     securityNote:'Automated text checks covered '+meta.fileCount+' files. No safety guarantee. Review before use.',
+     screenedRevision:meta.revision,
+     securitySources:[{url:'https://github.com/'+repo+'/tree/'+meta.revision,label:'Screened revision'}],extra:[],links:[],occurrences:0,origin:'Added '+addedOn,addedOn,
      github:{...meta,source,checked:addedOn,archived:false}
    };
    DATA.push(record);
@@ -106,13 +108,18 @@
    }
  }
  async function publish(name,button){
-   if(!confirm('Add '+name+' to the public library for everyone? It will be marked unreviewed.'))return;
+   if(!confirm('Screen '+name+' for public listing? Flagged submissions go to manual review.'))return;
    button.disabled=true;
-   button.textContent='Adding…';
+   button.textContent='Screening…';
    try{
      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-       credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000),
+       credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(26000),
        body:JSON.stringify({repo:name})});
+     if(res.status===202){
+       button.textContent='Pending manual review';
+       toast('Held for review. Nothing was published.');
+       return;
+     }
      if(res.status===409)await loadShared();
      else if(res.ok){include(await res.json());updateLibrary();}
      else throw Error(res.status);
