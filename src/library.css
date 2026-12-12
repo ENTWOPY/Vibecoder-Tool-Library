@@ -39,3 +39,57 @@
 .prototype-label{font-size:.75rem;color:var(--muted);white-space:nowrap}
 .introline h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.3}
 @media(max-width:560px){.app-header{min-height:64px;padding-block:18px;gap:0}.prototype-label{display:none}.brand{flex-basis:auto}.brand h1{font-size:1.125rem}.brand h1 span{font-size:.9375rem;margin-inline-start:8px;padding-inline-start:12px}}
+
+/* Shared reading and control polish; instant navigation, no motion. */
+.panel-lead{max-width:75ch}.detail-body p,.stack dd,.deferred p{line-height:1.65}
+.meta,.owner,.repo-category,.tag,.status,.security-badge{font-size:.75rem}
+.repo-signals{gap:8px 14px}.repo-category{margin-bottom:6px}
+.comparison-repo-name{display:none}
+.comparison-jumps{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0;overflow:visible}
+.comparison-jumps a{font-size:.8125rem;padding:8px 0}
+.compare-table{font-size:.8125rem;line-height:1.65}
+.compare-table tbody th{font-size:.75rem}.compare-table .metric-note{font-size:.75rem}
+.compare-table .group-row{scroll-margin-top:16px}
+.compare-table td .sources li{margin-bottom:10px}
+.compare-table thead .peer{min-height:36px}
+@media(max-width:700px){
+ .compare-table{display:block;min-width:0;width:100%;table-layout:auto}
+ .compare-table thead,.compare-table tbody{display:block}
+ .compare-table tr{display:block;border:1px solid var(--line);border-bottom:0}
+ .compare-table tbody tr:last-child{border-bottom:1px solid var(--line)}
+ .compare-table th,.compare-table td{display:block;width:100%;border:0;padding:12px 14px}
+ .compare-table thead th:first-child{display:none}
+ .compare-table thead tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-bottom:1px solid var(--line);margin-bottom:20px}
+ .compare-table thead th{width:auto;border-bottom:1px solid var(--line)}
+ .compare-table tbody th{background:var(--paper);font-weight:650;color:var(--ink);font-size:.8125rem}
+ .compare-table td+td{border-top:1px solid var(--soft)}
+ .comparison-repo-name{display:block;font-size:.75rem;font-weight:650;color:var(--muted);margin-bottom:6px;overflow-wrap:anywhere}
+ .compare-table .group-row{border:0;margin-top:26px}
+ .compare-table .group-row th{background:var(--ink);color:var(--white);font-size:.875rem}
+ .compare-table .metric{font-size:1.25rem}
+ .compare-table thead .peer,.compare-presets button,.suggested-peers .peer{min-height:44px}
+ .compare-slot{grid-template-columns:1fr;gap:5px}.compare-slot label{font-size:.75rem}
+ .comparison-jumps{gap:4px 16px}.comparison-jumps a{min-height:44px;display:flex;align-items:center}
+ .repo-signals .status{display:none}.repo summary{align-items:flex-start}
+ .details-toggle{padding-top:2px}.stack,.deferred{padding:18px}
+}
+
+/* Text remains the identifier; color groups related project roles. */
+[data-tone="blue"]{color:#185799}[data-tone="purple"]{color:#713c93}
+[data-tone="teal"]{color:#146358}[data-tone="brown"]{color:#805120}
+[data-tone="indigo"]{color:#444b91}[data-tone="slate"]{color:#4b5563}
+.tag[data-tone]{font-weight:500}.repo-category[data-tone]{font-weight:600}
+
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e5e9f0;--muted:#a7b2c2;--paper:#151b24;--white:#10151d;--line:#364253;--green:#8ab8ff;--soft:#212c3b;--lime:#243954;--orange:#f5b176;--amber:#eac47b;--danger:#ffa79e;--danger-bg:#362224;--warning-bg:#302a1d;--accent-bg:#20324a}
+html[data-theme="dark"] [data-tone="blue"]{color:#90bdff}
+html[data-theme="dark"] [data-tone="purple"]{color:#d2a6ed}
+html[data-theme="dark"] [data-tone="teal"]{color:#81d2c1}
+html[data-theme="dark"] [data-tone="brown"]{color:#e6ba82}
+html[data-theme="dark"] [data-tone="indigo"]{color:#b6baff}
+html[data-theme="dark"] [data-tone="slate"]{color:#b4bfce}
+html[data-theme="dark"] .compare-table .group-row th{background:var(--soft);color:var(--ink)}
+.header-actions{display:flex;gap:18px;align-items:center;flex-shrink:0}
+#themeToggle{font-size:.75rem;min-height:36px;white-space:nowrap}
+@media(max-width:560px){.app-header{gap:8px}.brand h1{font-size:1rem}.brand h1 span{font-size:.8125rem;margin-inline-start:6px;padding-inline-start:8px}#themeToggle{font-size:.6875rem;min-height:44px;padding:6px 8px}.header-actions{gap:0}}
+@media print{html[data-theme="dark"]{--ink:#202923;--muted:#5c645e;--paper:#f4f3ed;--white:#ffffff;--line:#d7dcd3}#themeToggle{display:none}}
