@@ -15,7 +15,7 @@ async page => {
  ok(all.filter(r=>r.origin==='Original collection').length===101,'101 original entries retained');
  ok(all.every(r=>['2026-12-10','2026-12-11'].includes(r.github.checked)&&Number.isInteger(r.github.stars)&&Number.isInteger(r.github.forks)&&/^https:\/\/api.github.com\/repos\//.test(r.github.source)),'121 sourced GitHub snapshots');
  ok(all.filter(r=>r.securityStatus==='Not screened').length===101,'Security coverage remains explicit');
- ok(await page.locator('[role=tab]').count()===8,'Eight navigable sections');
+ ok(await page.locator('[role=tab]').count()===9,'Nine navigable sections');
  ok(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)==='auto','No animated scrolling');
  await page.locator('#search').fill('obra/superpowers');
  ok(await count()===1,'Search retains deduplication');
@@ -114,7 +114,7 @@ async page => {
  await page.screenshot({path:base+'redesign-desktop.png'});
  for(const width of [800,390,320]){
   await page.setViewportSize({width,height:844});
-  for(const panel of ['library','compare','signals','fresh','stacks','overlap','security','method']){
+  for(const panel of ['library','compare','scan','signals','fresh','stacks','overlap','security','method']){
    await page.locator('#tab-'+panel).click();
    if(panel==='compare')await page.locator('[data-preset="105,106,107"]').click();
    ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page overflow: '+panel+' at '+width);

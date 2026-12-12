@@ -72,6 +72,7 @@ $('overlapRows').innerHTML=[...new Set(DATA.map(r=>r.category))].sort().map(cat=
 $('duplicates').innerHTML='<table class="mini-table"><thead><tr><th>Merged entry</th><th>Occurrences</th></tr></thead><tbody>'+DATA.filter(r=>r.occurrences>1).map(r=>`<tr><td>${repoButton(r)}</td><td>${r.occurrences}</td></tr>`).join('')+'</tbody></table>';
 
 __COMPARISON__
+__SCAN__
 render();
 
 function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';$('themeToggle').setAttribute('aria-pressed',String(dark));$('themeToggle').textContent=dark?'Light mode':'Dark mode';$('themeToggle').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}

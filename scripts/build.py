@@ -10,6 +10,7 @@ style = (ROOT / "src/library.css").read_text(encoding="utf-8")
 script = (ROOT / "src/app.js").read_text(encoding="utf-8").replace(
     "__COMPARISON__", (ROOT / "src/comparison.js").read_text(encoding="utf-8")
 )
+script = script.replace("__SCAN__", (ROOT / "src/scan.js").read_text(encoding="utf-8"))
 output = template.replace("__STYLE__", style).replace("__SCRIPT__", script).replace("__DATA__", payload)
 (ROOT / "index.html").write_bytes(output.encode("utf-8"))
 print(f"Built index.html with {len(data)} repositories")

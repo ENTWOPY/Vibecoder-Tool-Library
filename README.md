@@ -10,11 +10,12 @@ Download `index.html` and open it in a modern browser. It contains the styles, s
 
 - **Library:** search, combine filters, rank by project focus, and save a personal shortlist.
 - **Compare:** place up to three repositories side by side. Use task presets or choose tools from library rows, overlap groups, or GitHub signals.
+- **Scan GitHub:** choose keywords and a creation window, then run a public search. The first 50 results are filtered against library names and known aliases. Results are unreviewed, temporary, and never installed or imported.
 - **GitHub signals:** compare stars, forks, last push, archive status, and documented security findings. Popularity is not a trust score.
 - **Practical stacks:** eight small combinations with adoption checks and alternatives.
 - **New additions, Overlap, Security review, Evidence:** inspect the decisions and their sources.
 
-Press `/` to focus search. Arrow keys navigate section tabs. On phones, filters collapse behind the Filters button and comparison tables scroll horizontally. Export filtered results as CSV, or all data and saved selections as JSON.
+Press `/` to focus search. Arrow keys navigate section tabs. On phones, filters collapse behind the Filters button and comparisons stack by criterion. The theme follows your device until you choose Light mode or Dark mode. Export filtered results as CSV, or all data and saved selections as JSON.
 
 Saved selections use local browser storage when available. Export them to move between browsers or computers. Comparison selections last for the current page session.
 
@@ -58,6 +59,6 @@ The current version passed 94 browser checks covering comparison selection limit
 
 To run the interaction checks with an existing Playwright CLI installation, start a local server on port 8765 from the project root. Create an `artifacts` directory for screenshots and exports, then open the server in a dedicated Playwright CLI session and run `tests/browser-checks.js` with the CLI's `run-code --filename` command.
 
-The application makes no background network requests. It only opens external pages when you follow source links. No trackers, remote fonts, CDN scripts, or scroll animations are included.
+The application makes no background network requests. Scan GitHub sends a request to the public GitHub search API only on submission. All other sections work offline. No trackers, remote fonts, CDN scripts, or scroll animations are included.
 
 Two design skill collections were added on 11 December 2026: jakubkrehel/skills and emilkowalski/skills. Their metadata and selected instructions were read; they are not security-screened. Impeccable was already present. The prototype header uses a compact wordmark, with research dates in the footer.
