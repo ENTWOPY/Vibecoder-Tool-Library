@@ -35,6 +35,12 @@ async page => {
  await page.locator('#securityFilter').selectOption('Supply-chain incident');
  ok(await count()===1&&await page.locator('#repo-61 .rank').textContent()==='Park','LiteLLM parked with incident flag');
  await reset();
+ const focusButton=page.locator('[data-focus="1"]');
+ await page.locator('#search').fill('python');
+ await focusButton.click();
+ await focusButton.dblclick();
+ ok(await page.locator('[data-focus="all"]').getAttribute('aria-pressed')==='true'&&await page.locator('#search').inputValue()==='python','Double-click resets priority only');
+ await reset();
  await page.locator('#category').selectOption('Document ingestion');
  await page.locator('#priority').selectOption('3');
  await page.locator('[data-focus="0"]').click();
