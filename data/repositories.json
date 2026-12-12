@@ -7100,5 +7100,145 @@
       "checked": "2026-12-11",
       "source": "https://api.github.com/repos/emilkowalski/skills"
     }
+  },
+  {
+    "index": 121,
+    "id": "cursor/plugins",
+    "canonical": "cursor/plugins",
+    "url": "https://github.com/cursor/plugins",
+    "category": "Coding workflow",
+    "type": "Skill collection",
+    "priorities": [
+      1,
+      1,
+      2
+    ],
+    "purpose": "Clean up generated changes with deslop or audit a branch with thermo-nuclear-code-quality-review.",
+    "note": "Review proposed edits before applying them. Only the two linked skills are listed.",
+    "tags": [
+      "Software with agents",
+      "Testing"
+    ],
+    "links": [
+      "https://github.com/cursor/plugins",
+      "https://www.skills.sh/cursor/plugins/deslop",
+      "https://www.skills.sh/cursor/plugins/thermo-nuclear-code-quality-review",
+      "https://github.com/cursor/plugins/blob/c6a1d764ee9eb0308ee099e17c04e566c76128b9/cursor-team-kit/skills/deslop/SKILL.md",
+      "https://github.com/cursor/plugins/blob/c6a1d764ee9eb0308ee099e17c04e566c76128b9/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md"
+    ],
+    "occurrences": 0,
+    "verification": "Docs + metadata",
+    "maintenance": "No archive flag",
+    "readme": "https://github.com/cursor/plugins/blob/c6a1d764ee9eb0308ee099e17c04e566c76128b9/README.md",
+    "metadata": "https://api.github.com/repos/cursor/plugins",
+    "lastPush": "2026-12-12T03:13:40Z",
+    "license": "Unverified",
+    "language": "TypeScript",
+    "extra": [
+      {
+        "label": "deslop",
+        "url": "https://www.skills.sh/cursor/plugins/deslop"
+      },
+      {
+        "label": "thermo-nuclear-code-quality-review",
+        "url": "https://www.skills.sh/cursor/plugins/thermo-nuclear-code-quality-review"
+      }
+    ],
+    "checked": "2026-12-12",
+    "runtime": "Not tested",
+    "overlap": "Compare these focused reviews with broader agent workflow collections.",
+    "origin": "Added 12 Dec 2026",
+    "securityStatus": "Limited screen",
+    "securityNote": "Only deslop and thermo-nuclear-code-quality-review were screened for this listing. Other plugins are outside scope. Review changes before use.",
+    "securitySources": [
+      {
+        "label": "Pinned cursor-team-kit/skills/deslop/SKILL.md",
+        "url": "https://github.com/cursor/plugins/blob/c6a1d764ee9eb0308ee099e17c04e566c76128b9/cursor-team-kit/skills/deslop/SKILL.md"
+      },
+      {
+        "label": "Pinned cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md",
+        "url": "https://github.com/cursor/plugins/blob/c6a1d764ee9eb0308ee099e17c04e566c76128b9/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md"
+      }
+    ],
+    "securityChecked": "2026-12-12",
+    "trend": null,
+    "github": {
+      "fullName": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "stars": 23365,
+      "forks": 2763,
+      "openIssues": 787,
+      "pushedAt": "2026-12-12T03:13:40Z",
+      "createdAt": "2026-01-23T01:57:42Z",
+      "archived": false,
+      "disabled": false,
+      "license": "Unverified",
+      "checked": "2026-12-12",
+      "source": "https://api.github.com/repos/cursor/plugins"
+    },
+    "screenedRevision": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+    "planningScope": "Only deslop and thermo-nuclear-code-quality-review"
+  },
+  {
+    "index": 122,
+    "id": "WilliamLiu-1997/Gaussian-Splat-Lite",
+    "canonical": "WilliamLiu-1997/Gaussian-Splat-Lite",
+    "url": "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite",
+    "category": "3D visualization",
+    "type": "Library",
+    "priorities": [
+      0,
+      0,
+      1
+    ],
+    "purpose": "Display 3D Gaussian splat scenes in a Three.js web app using WebGPU or WebGL.",
+    "note": "Test representative scenes on the browsers and hardware you support.",
+    "tags": [
+      "Web apps",
+      "3D visualization"
+    ],
+    "links": [
+      "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite",
+      "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/36731fda476ac7b050b6419ba9e40fc3cdb476b7/package.json"
+    ],
+    "occurrences": 0,
+    "verification": "Docs + metadata",
+    "maintenance": "No archive flag",
+    "readme": "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/36731fda476ac7b050b6419ba9e40fc3cdb476b7/README.md",
+    "metadata": "https://api.github.com/repos/WilliamLiu-1997/Gaussian-Splat-Lite",
+    "lastPush": "2026-12-12T04:05:29Z",
+    "license": "Apache-2.0",
+    "language": "JavaScript",
+    "extra": [],
+    "checked": "2026-12-12",
+    "runtime": "Not tested",
+    "overlap": "Specialized scene renderer for an existing Three.js application.",
+    "origin": "Added 12 Dec 2026",
+    "securityStatus": "Limited screen",
+    "securityNote": "README and package manifest checked for selected indicators. No builds, binaries, dependencies or scene files were tested.",
+    "securitySources": [
+      {
+        "label": "Pinned package.json",
+        "url": "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite/blob/36731fda476ac7b050b6419ba9e40fc3cdb476b7/package.json"
+      }
+    ],
+    "securityChecked": "2026-12-12",
+    "trend": null,
+    "github": {
+      "fullName": "WilliamLiu-1997/Gaussian-Splat-Lite",
+      "url": "https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite",
+      "stars": 819,
+      "forks": 92,
+      "openIssues": 3,
+      "pushedAt": "2026-12-12T04:05:29Z",
+      "createdAt": "2026-08-03T02:52:17Z",
+      "archived": false,
+      "disabled": false,
+      "license": "Apache-2.0",
+      "checked": "2026-12-12",
+      "source": "https://api.github.com/repos/WilliamLiu-1997/Gaussian-Splat-Lite"
+    },
+    "screenedRevision": "36731fda476ac7b050b6419ba9e40fc3cdb476b7",
+    "planningScope": "Renderer README and package manifest"
   }
 ]

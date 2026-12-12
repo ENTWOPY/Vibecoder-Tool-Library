@@ -25,6 +25,7 @@
       },
       "screen": "Limited screen",
       "checked": "2026-12-08",
+      "revision": null,
       "scope": "Repository metadata and documentation"
     },
     {
@@ -44,6 +45,7 @@
       },
       "screen": "Limited screen",
       "checked": "2026-12-08",
+      "revision": null,
       "scope": "Repository metadata and documentation"
     },
     {
@@ -62,6 +64,7 @@
       },
       "screen": "Limited screen",
       "checked": "2026-12-08",
+      "revision": null,
       "scope": "Repository metadata and documentation"
     },
     {
@@ -81,7 +84,44 @@
       },
       "screen": "Limited screen",
       "checked": "2026-12-08",
+      "revision": null,
       "scope": "Repository metadata and documentation"
+    },
+    {
+      "repository": "cursor/plugins",
+      "purpose": "Clean up generated changes with deslop or audit a branch with thermo-nuclear-code-quality-review.",
+      "category": "Coding workflow",
+      "tags": [
+        "Software with agents",
+        "Testing"
+      ],
+      "priority": {
+        "automation": 1,
+        "pipelines": 1,
+        "software": 2
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-12",
+      "revision": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "scope": "Only deslop and thermo-nuclear-code-quality-review"
+    },
+    {
+      "repository": "WilliamLiu-1997/Gaussian-Splat-Lite",
+      "purpose": "Display 3D Gaussian splat scenes in a Three.js web app using WebGPU or WebGL.",
+      "category": "3D visualization",
+      "tags": [
+        "Web apps",
+        "3D visualization"
+      ],
+      "priority": {
+        "automation": 0,
+        "pipelines": 0,
+        "software": 1
+      },
+      "screen": "Limited screen",
+      "checked": "2026-12-12",
+      "revision": "36731fda476ac7b050b6419ba9e40fc3cdb476b7",
+      "scope": "Renderer README and package manifest"
     }
   ]
 }

@@ -24,6 +24,7 @@
   "coreyhaines31/marketingskills",
   "correr-zhou/omnishow",
   "crewaiinc/crewai",
+  "cursor/plugins",
   "d4vinci/scrapling",
   "dagster-io/dagster",
   "dbt-labs/dbt",
@@ -123,5 +124,6 @@
   "vanna-ai/vanna",
   "vllm-project/vllm",
   "voltagent/awesome-design-md",
-  "weaviate/weaviate"
+  "weaviate/weaviate",
+  "williamliu-1997/gaussian-splat-lite"
 ]

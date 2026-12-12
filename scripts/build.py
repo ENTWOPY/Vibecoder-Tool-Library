@@ -27,7 +27,7 @@ planning = {
         dict(repository=r["canonical"], purpose=r["purpose"], category=r["category"],
              tags=r["tags"], priority=dict(zip(["automation", "pipelines", "software"], r["priorities"])),
              screen=r["securityStatus"], checked=r["securityChecked"],
-             scope=r.get("planningScope", "Repository metadata and documentation"))
+             revision=r.get("screenedRevision"), scope=r.get("planningScope", "Repository metadata and documentation"))
         for r in data if r["securityStatus"] == "Limited screen" and r["securityChecked"]
         and r["maintenance"] == "No archive flag"
     ]

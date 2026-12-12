@@ -2,7 +2,7 @@
 
 A searchable, offline repository library for automation, data pipelines, and software built with coding agents.
 
-121 repositories, with plain-English purposes, project priorities, overlap guidance, retained subpath bookmarks, dated research, and security notes.
+123 bundled repositories, with plain-English purposes, project priorities, overlap guidance, retained subpath bookmarks, dated research, and security notes.
 
 [Prototype history, operating limits and rollback guide](docs/prototype-v0.1.md)
 
@@ -25,11 +25,13 @@ Saved selections use local browser storage when available. Export them to move b
 
 ## Research dates and limits
 
+- 12 December 2026. Added two scoped Cursor skills under one repository and Gaussian-Splat-Lite. Three additional targets are held in private review.
+
 - Original collection research: 7 December 2026.
 - 18 additions and limited security screening: 8 December 2026.
 - GitHub metadata for the 121 bundled repositories was checked on 10 and 11 December 2026.
 
-120 entries have reviewed READMEs and repository metadata. One has metadata only. Security screening covers the 18 additions and two original entries; the other 101 are explicitly **Not screened**. Metadata updates do not imply a new security review.
+122 entries have reviewed READMEs and repository metadata. One has metadata only. Security screening covers 20 additions and two original entries; the other 101 are explicitly **Not screened**. Metadata updates do not imply a new security review.
 
 Stars and forks measure public interest, not quality, safety, or verified production use. Last push is not a release date. Published advisories, compromised releases, permission exposure, and missing research are different kinds of evidence. There is no combined trust score or GitHub endorsement.
 
@@ -65,6 +67,6 @@ The current version passed 100 browser checks covering comparison selection limi
 
 To run the interaction checks with an existing Playwright CLI installation, start a local server on port 8765 from the project root. Create an `artifacts` directory for screenshots and exports, then open the server in a dedicated Playwright CLI session and run `tests/browser-checks.js` with the CLI's `run-code --filename` command.
 
-On load, the library requests shared entries from Supabase. Search sends keywords to GitHub on submission. Add sends a repository name for server verification. The 121 bundled records work offline. No trackers, remote fonts, CDN scripts, or scroll animations are included.
+On load, the library requests shared entries from Supabase. Search sends keywords to GitHub on submission. Add sends a repository name for server verification. The 123 bundled records work offline. No trackers, remote fonts, CDN scripts, or scroll animations are included.
 
 Two design skill collections were added on 11 December 2026: jakubkrehel/skills and emilkowalski/skills. Their metadata and selected instructions were read; they are not security-screened. Impeccable was already present. The prototype header uses a compact wordmark, with research dates in the footer.
