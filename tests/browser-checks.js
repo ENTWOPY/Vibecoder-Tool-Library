@@ -17,6 +17,10 @@ async page => {
  ok(all.filter(r=>r.securityStatus==='Not screened').length===101,'Security coverage remains explicit');
  ok(await page.locator('[role=tab]').count()===9,'Nine navigable sections');
  ok(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)==='auto','No animated scrolling');
+ await page.locator('#sort').selectOption('added');
+ ok(await page.locator('#results .repo').first().locator('time').getAttribute('datetime')==='2026-12-11'&&await page.locator('#results time').count()===20,'Newest library dates first');
+ ok(await page.locator('#newRows time').first().getAttribute('datetime')==='2026-12-11','Additions grouped newest first');
+ await reset();
  await page.locator('#search').fill('obra/superpowers');
  ok(await count()===1,'Search retains deduplication');
  await page.locator('#repo-19 summary').click();
